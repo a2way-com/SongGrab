@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c3838">
+    <meta name="description" content="Share a YouTube or YouTube Music link and download the song as a fully tagged M4A.">
+    <title>SongGrab</title>
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="shell">
+        <header class="topbar">
+            <div class="brand">
+                <img class="brand-mark" src="/icons/icon.svg" alt="" width="48" height="48">
+                <div>
+                    <h1>SongGrab</h1>
+                    <p>Share a link. Grab the song.</p>
+                </div>
+            </div>
+            <button id="installBtn" class="btn ghost small" type="button" hidden>Install</button>
+        </header>
+
+        <main>
+            <section class="card add-card" aria-labelledby="add-title">
+                <h2 id="add-title" class="sr-only">Add a link</h2>
+                <form id="addForm" autocomplete="off">
+                    <label for="urlInput">YouTube or YouTube Music link</label>
+                    <div class="input-row">
+                        <input
+                            id="urlInput"
+                            name="url"
+                            type="text"
+                            inputmode="url"
+                            enterkeyhint="go"
+                            autocapitalize="off"
+                            autocorrect="off"
+                            spellcheck="false"
+                            placeholder="https://music.youtube.com/watch?v=…"
+                            aria-describedby="addHint"
+                            required
+                        >
+                        <button id="addBtn" class="btn primary" type="submit">Download</button>
+                    </div>
+                    <p id="addHint" class="hint">Paste a song, video or playlist link here, or share one to SongGrab from the YouTube or YouTube Music app.</p>
+                </form>
+            </section>
+
+            <div id="notice" class="notice" role="status" hidden></div>
+
+            <div class="jobs-head">
+                <h2>Downloads</h2>
+                <button id="refreshBtn" class="btn ghost small" type="button">Refresh</button>
+            </div>
+
+            <section id="jobs" class="jobs" aria-live="polite"></section>
+            <p id="empty" class="empty" hidden>Nothing here yet. Share a link to SongGrab or paste one above.</p>
+        </main>
+
+        <footer class="footer">
+            <span>Files are saved to <code>OUTPUT_DIR</code> on the server as tagged <code>.m4a</code>.</span>
+        </footer>
+    </div>
+
+    <script src="/app.js" defer></script>
+</body>
+</html>
