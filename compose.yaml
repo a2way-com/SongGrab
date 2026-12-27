@@ -1,0 +1,21 @@
+services:
+  songgrab:
+    build:
+      context: .
+    image: songgrab:local
+    container_name: songgrab
+    # Podman: map container UID 1000 to the host user so DATA_ROOT, OUTPUT_DIR
+    # and ./data stay writable. Docker rejects keep-id; remove these two lines
+    # under Docker and make sure the mounted folders are owned by UID 1000.
+    userns_mode: "keep-id:uid=${HOST_UID:-1000},gid=${HOST_GID:-1000}"
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    ports:
+      # Loopback only. Tailscale Serve proxies to this; nothing is exposed on the LAN.
+      - "127.0.0.1:${PORT_UI:-8090}:8080"
+    environment:
+      SONGGRAB_DATA: /data
+      SONGGRAB_OUTPUT: /output
+    volumes:
+      - "${DATA_ROOT:-./data}:/data:z"
+      - "${OUTPUT_DIR:-./output}:/output:z"
+    restart: unless-stopped

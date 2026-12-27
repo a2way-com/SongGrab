@@ -1,0 +1,7 @@
+.git
+.env
+.phpunit.result.cache
+vendor
+data
+output
+tests
