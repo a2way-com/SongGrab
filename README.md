@@ -1,6 +1,6 @@
 # SongGrab Compose App
 
-SongGrab downloads YouTube and YouTube Music links as M4A files. Share a link to it from Android's share sheet, or paste one into its installable PWA; a single background worker expands playlists, downloads the best audio stream, then runs the Songbook engine as an added-value pass to find cover art, lyrics and the rest of the metadata and write each finished file to a separate output directory. Built for ComposeDeck, published on loopback. Unofficial, no wrappers, no lock-in.
+SongGrab turns YouTube and YouTube Music links into fully tagged M4A files. Share a link from Android's share sheet or paste it into the installable PWA; a background worker expands playlists and runs the Songbook engine to add cover art, lyrics and metadata. Loopback-only. Unofficial, no wrappers, no lock-in.
 
 ## Access
 
