@@ -1,0 +1,8 @@
+.env
+compose.override.yaml
+/vendor
+/data/*
+!/data/.gitignore
+/output/*
+!/output/.gitignore
+.phpunit.result.cache
